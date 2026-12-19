@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}Project: Threat Security Lab{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">
+      Defensive authentication monitoring // Lab 01
+    </p>
+
+    <h1 class="display-title">
+      <span>Authentication</span>
+      <span>Threat Lab</span>
+    </h1>
+
+    <p class="hero-description">
+      Explore how suspicious login patterns become security
+      signals. Simulate authentication attacks, investigate
+      alerts, temporarily contain hostile sources, and analyze
+      uploaded authentication logs.
+    </p>
+
+    <div class="signal-strip" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <div class="hero-actions">
+      <a class="button primary" href="{{ url_for('simulator') }}">
+        Open User Mode
+      </a>
+
+      <a
+              class="button secondary"
+              href="{{ url_for('admin_dashboard') }}"
+      >
+        Open Administrator Mode
+      </a>
+    </div>
+  </div>
+
+  <aside class="status-panel">
+    <div class="status-heading">
+      <span>System status</span>
+      <span class="status-badge">Online</span>
+    </div>
+
+    <dl class="status-list">
+      <div>
+        <dt>Detection rules</dt>
+        <dd>2 active</dd>
+      </div>
+
+      <div>
+        <dt>Brute-force monitoring</dt>
+        <dd>Enabled</dd>
+      </div>
+
+      <div>
+        <dt>Password-spray monitoring</dt>
+        <dd>Enabled</dd>
+      </div>
+
+      <div>
+        <dt>Environment</dt>
+        <dd>Local training lab</dd>
+      </div>
+    </dl>
+  </aside>
+</section>
+
+<section class="mode-section">
+  <div class="section-heading">
+    <p class="eyebrow">Select operational view</p>
+    <h2>Two sides of the authentication system</h2>
+  </div>
+
+  <div class="mode-grid">
+    <article class="mode-card">
+      <div class="mode-number">01 // SIMULATE</div>
+      <h3>User Login Simulator</h3>
+
+      <p>
+        Attempt to sign in to predetermined fake accounts from
+        simulated source addresses. Suspicious patterns will
+        generate alerts and temporary blocks.
+      </p>
+
+      <ul class="feature-list">
+        <li>Fake authentication accounts</li>
+        <li>Simulated source addresses</li>
+        <li>Brute-force scenarios</li>
+        <li>Password-spraying scenarios</li>
+      </ul>
+
+      <a class="text-link" href="{{ url_for('simulator') }}">
+        Enter User Mode →
+      </a>
+    </article>
+
+    <article class="mode-card">
+      <div class="mode-number">02 // INVESTIGATE</div>
+      <h3>Administrator Dashboard</h3>
+
+      <p>
+        Review login events, investigate generated alerts,
+        manage blocked sources, and analyze uploaded logs.
+      </p>
+
+      <ul class="feature-list">
+        <li>Authentication activity table</li>
+        <li>Security alert queue</li>
+        <li>Active source blocks</li>
+        <li>Authentication-log uploads</li>
+      </ul>
+
+      <a
+              class="text-link"
+              href="{{ url_for('admin_dashboard') }}"
+      >
+        Enter Administrator Mode →
+      </a>
+    </article>
+  </div>
+</section>
+{% endblock %}

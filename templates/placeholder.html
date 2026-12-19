@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} | Project: Threat{% endblock %}
+
+{% block content %}
+<section class="placeholder-panel">
+  <p class="eyebrow">Dashboard module</p>
+  <h1>{{ heading }}</h1>
+  <p>{{ description }}</p>
+
+  <div class="development-notice">
+    This module is connected to the Flask application.
+    Its functionality will be added in the next development step.
+  </div>
+
+  <a class="button secondary" href="{{ url_for('home') }}">
+    Return Home
+  </a>
+</section>
+{% endblock %}

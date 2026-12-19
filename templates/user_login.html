@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}User Login Simulator | Project: Threat{% endblock %}
+
+{% block extra_head %}
+<link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='simulator.css') }}"
+>
+{% endblock %}
+
+{% block content %}
+<section class="simulator-heading">
+    <div>
+        <p class="eyebrow">User mode</p>
+        <h1>Authentication Simulator</h1>
+
+        <p>
+            Attempt to sign in to fake accounts from a simulated source
+            address. Every attempt is saved for administrator review.
+        </p>
+    </div>
+
+    <span class="training-badge">Synthetic accounts only</span>
+</section>
+
+<div class="simulator-layout">
+    <section class="login-panel">
+        <div class="panel-heading">
+            <p class="eyebrow">Authentication portal</p>
+            <h2>Sign in</h2>
+        </div>
+
+        {% if result %}
+        <div
+                class="result-message {{ result['status'] }}"
+                role="status"
+        >
+            <strong>{{ result["title"] }}</strong>
+            <p>{{ result["message"] }}</p>
+        </div>
+        {% endif %}
+
+        <form method="post" class="login-form">
+            <label for="username">Fake account</label>
+
+            <select id="username" name="username" required>
+                <option value="" disabled
+                        {% if not selected_username %}selected{% endif %}
+                >
+                    Choose an account
+                </option>
+
+                {% for account in demo_accounts %}
+                <option
+                        value="{{ account['username'] }}"
+                        {% if account['username'] == selected_username %}
+                selected
+                {% endif %}
+                >
+                {{ account["username"] }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label for="password">Password</label>
+
+            <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    autocomplete="off"
+                    required
+            >
+
+            <label for="source_ip">Simulated source IP</label>
+
+            <input
+                    id="source_ip"
+                    name="source_ip"
+                    type="text"
+                    value="{{ selected_ip }}"
+                    spellcheck="false"
+                    required
+            >
+
+            <small class="field-help">
+                Use a documentation address such as 203.0.113.50 or
+                192.0.2.25.
+            </small>
+
+            <button class="button primary submit-button" type="submit">
+                Attempt Login
+            </button>
+        </form>
+    </section>
+
+    <aside class="training-panel">
+        <p class="eyebrow">Training guide</p>
+        <h2>Fake credentials</h2>
+
+        <p class="training-copy">
+            These credentials exist only inside this local training
+            application.
+        </p>
+
+        <div class="account-list">
+            {% for account in demo_accounts %}
+            <div class="account-row">
+                <span>{{ account["username"] }}</span>
+                <code>{{ account["password"] }}</code>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="scenario-list">
+            <h3>Suggested exercises</h3>
+
+            <article>
+                <strong>Normal login</strong>
+                <p>Use one account with its correct password.</p>
+            </article>
+
+            <article>
+                <strong>Failed login</strong>
+                <p>Use a listed username with an incorrect password.</p>
+            </article>
+
+            <article>
+                <strong>Brute-force pattern</strong>
+                <p>
+                    Make repeated failed attempts against the same
+                    account from the same IP.
+                </p>
+            </article>
+
+            <article>
+                <strong>Password-spray pattern</strong>
+                <p>
+                    Try the same incorrect password against several
+                    accounts from one IP.
+                </p>
+            </article>
+        </div>
+    </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+
+{% block title %}Analyze Logs | Project: Threat{% endblock %}
+
+{% block extra_head %}
+<link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='admin.css') }}"
+>
+
+<link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='log-analysis.css') }}"
+>
+{% endblock %}
+
+{% block content %}
+<section class="analysis-heading">
+    <div>
+        <p class="eyebrow">Offline threat analysis</p>
+        <h1>Authentication Log Analysis</h1>
+
+        <p>
+            Upload a pipe-delimited authentication log to run the
+            brute-force and password-spraying detection rules.
+        </p>
+    </div>
+
+    <a class="button secondary" href="{{ url_for('admin_dashboard') }}">
+        Return to Dashboard
+    </a>
+</section>
+
+<section class="upload-panel">
+    <div>
+        <p class="eyebrow">Upload requirements</p>
+        <h2>Select an authentication log</h2>
+
+        <ul class="upload-requirements">
+            <li>Accepted file types: <code>.log</code> and <code>.txt</code></li>
+            <li>Maximum file size: 2 MB</li>
+            <li>The file must contain UTF-8 text</li>
+            <li>Uploaded files are deleted after analysis</li>
+        </ul>
+    </div>
+
+    <form
+            method="post"
+            enctype="multipart/form-data"
+            class="upload-form"
+    >
+        <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+        >
+
+        <label for="log_file">Authentication log</label>
+
+        <input
+                id="log_file"
+                name="log_file"
+                type="file"
+                accept=".log,.txt"
+                required
+        >
+
+        <button class="button primary" type="submit">
+            Analyze Log
+        </button>
+    </form>
+</section>
+
+<section class="format-panel">
+    <p class="eyebrow">Expected record format</p>
+
+    <code>
+        timestamp|username|source_ip|result
+    </code>
+
+    <pre>2026-11-23T09:00:00|alex|203.0.113.50|FAIL</pre>
+</section>
+
+{% if error %}
+<div class="admin-message error" role="alert">
+    {{ error }}
+</div>
+{% endif %}
+
+{% if analysis %}
+<section class="analysis-results">
+    <div class="panel-title">
+        <div>
+            <p class="eyebrow">Analysis complete</p>
+            <h2>{{ analysis["filename"] }}</h2>
+        </div>
+    </div>
+
+    <div class="analysis-summary">
+        <article>
+            <span>Valid records</span>
+            <strong>{{ analysis["record_count"] }}</strong>
+        </article>
+
+        <article>
+            <span>Total alerts</span>
+            <strong>{{ analysis["alert_count"] }}</strong>
+        </article>
+
+        <article>
+            <span>Brute force</span>
+            <strong>{{ analysis["brute_force_count"] }}</strong>
+        </article>
+
+        <article>
+            <span>Password spray</span>
+            <strong>{{ analysis["password_spray_count"] }}</strong>
+        </article>
+    </div>
+</section>
+
+<section class="dashboard-panel">
+    <div class="panel-title">
+        <div>
+            <p class="eyebrow">Detected threats</p>
+            <h2>Analysis Alerts</h2>
+        </div>
+
+        <span>{{ analysis["alert_count"] }} detected</span>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>Type</th>
+                <th>Source IP</th>
+                <th>Details</th>
+                <th>Window Start</th>
+                <th>Window End</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            {% for alert in analysis["alerts"] %}
+            <tr>
+                <td>{{ alert["alert_type"] }}</td>
+                <td><code>{{ alert["ip_address"] }}</code></td>
+
+                <td>
+                    {% if alert["alert_type"] == "BRUTE_FORCE" %}
+                    {{ alert["failed_attempts"] }}
+                    failures against
+                    {{ alert["username"] }}
+                    {% else %}
+                    Targeted accounts:
+                    {{ alert["targeted_usernames"]|join(", ") }}
+                    {% endif %}
+                </td>
+
+                <td>{{ alert["window_start"] }}</td>
+                <td>{{ alert["window_end"] }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="empty-state">
+                    No brute-force or password-spraying patterns
+                    were detected.
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="dashboard-panel">
+    <div class="panel-title">
+        <div>
+            <p class="eyebrow">Parsed data</p>
+            <h2>Record Preview</h2>
+        </div>
+
+        <span>First 100 valid records</span>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>Timestamp</th>
+                <th>Username</th>
+                <th>Source IP</th>
+                <th>Result</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            {% for record in analysis["records_preview"] %}
+            <tr>
+                <td>
+                    {{ record["timestamp"].strftime(
+                    "%Y-%m-%d %H:%M:%S"
+                    ) }}
+                </td>
+
+                <td>{{ record["username"] }}</td>
+                <td><code>{{ record["ip_address"] }}</code></td>
+
+                <td>
+                        <span
+                                class="attempt-result
+                            {{ record['result']|lower }}"
+                        >
+                            {{ record["result"] }}
+                        </span>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" class="empty-state">
+                    The file contained no valid records.
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

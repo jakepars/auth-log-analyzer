@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Administrator Login | Project: Threat{% endblock %}
+
+{% block extra_head %}
+<link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='admin.css') }}"
+>
+{% endblock %}
+
+{% block content %}
+<section class="admin-login-layout">
+    <div class="admin-login-copy">
+        <p class="eyebrow">Restricted operational view</p>
+        <h1>Administrator Access</h1>
+
+        <p>
+            Sign in to review authentication activity, investigate
+            security alerts, and manage temporarily blocked sources.
+        </p>
+    </div>
+
+    <section class="admin-login-panel">
+        <p class="eyebrow">Administrator credentials</p>
+        <h2>Sign in</h2>
+
+        {% if error %}
+        <div class="admin-message error" role="alert">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="post" class="admin-form">
+            <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+            >
+
+            <label for="username">Administrator username</label>
+
+            <input
+                    id="username"
+                    name="username"
+                    type="text"
+                    autocomplete="username"
+                    required
+            >
+
+            <label for="password">Password</label>
+
+            <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    autocomplete="current-password"
+                    required
+            >
+
+            <button class="button primary" type="submit">
+                Open Dashboard
+            </button>
+        </form>
+
+        <aside class="training-credentials">
+            <strong>Local training credentials</strong>
+            <code>soc_admin / AdminLab!2026</code>
+        </aside>
+    </section>
+</section>
+{% endblock %}

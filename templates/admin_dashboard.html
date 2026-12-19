@@ -1,0 +1,277 @@
+{% extends "base.html" %}
+
+{% block title %}Administrator Dashboard | Project: Threat{% endblock %}
+
+{% block extra_head %}
+<link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='admin.css') }}"
+>
+{% endblock %}
+
+{% block content %}
+<section class="dashboard-heading">
+    <div>
+        <p class="eyebrow">Administrator mode</p>
+        <h1>Security Operations Dashboard</h1>
+
+        <p>
+            Monitor authentication activity, review detected threats,
+            and manage automated source blocks.
+        </p>
+    </div>
+
+    <div class="dashboard-actions">
+        <a class="button secondary" href="{{ url_for('admin_dashboard') }}">
+            Refresh Data
+        </a>
+
+        <form method="post" action="{{ url_for('admin_logout') }}">
+            <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+            >
+
+            <button class="button secondary" type="submit">
+                Sign Out
+            </button>
+        </form>
+    </div>
+</section>
+
+{% for category, message in get_flashed_messages(with_categories=true) %}
+<div class="admin-message {{ category }}" role="status">
+    {{ message }}
+</div>
+{% endfor %}
+
+<section class="metric-grid" aria-label="Authentication summary">
+    <article class="metric-card">
+        <span>Total attempts</span>
+        <strong>{{ summary["total_attempts"] }}</strong>
+    </article>
+
+    <article class="metric-card success">
+        <span>Successful</span>
+        <strong>{{ summary["successful_attempts"] }}</strong>
+    </article>
+
+    <article class="metric-card danger">
+        <span>Failed</span>
+        <strong>{{ summary["failed_attempts"] }}</strong>
+    </article>
+
+    <article class="metric-card warning">
+        <span>Blocked attempts</span>
+        <strong>{{ summary["blocked_attempts"] }}</strong>
+    </article>
+
+    <article class="metric-card critical">
+        <span>Open alerts</span>
+        <strong>{{ summary["open_alerts"] }}</strong>
+    </article>
+
+    <article class="metric-card">
+        <span>Active blocks</span>
+        <strong>{{ summary["active_blocks"] }}</strong>
+    </article>
+</section>
+
+<section class="dashboard-panel">
+    <div class="panel-title">
+        <div>
+            <p class="eyebrow">Automated response</p>
+            <h2>Active Source Blocks</h2>
+        </div>
+
+        <span>{{ blocks|length }} active</span>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>Source IP</th>
+                <th>Reason</th>
+                <th>Blocked At</th>
+                <th>Expires At</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            {% for block in blocks %}
+            <tr>
+                <td><code>{{ block["source_ip"] }}</code></td>
+                <td>{{ block["reason"] }}</td>
+                <td>{{ block["blocked_at"].replace("T", " ") }}</td>
+                <td>{{ block["expires_at"].replace("T", " ") }}</td>
+                <td>
+                    <form
+                            method="post"
+                            action="{{ url_for(
+                                'remove_block',
+                                block_id=block['id']
+                            ) }}"
+                    >
+                        <input
+                                type="hidden"
+                                name="csrf_token"
+                                value="{{ csrf_token() }}"
+                        >
+
+                        <button
+                                class="table-action"
+                                type="submit"
+                        >
+                            Unblock
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="empty-state">
+                    No source IPs are currently blocked.
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="dashboard-panel">
+    <div class="panel-title">
+        <div>
+            <p class="eyebrow">Threat queue</p>
+            <h2>Security Alerts</h2>
+        </div>
+
+        <span>{{ summary["open_alerts"] }} open</span>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>Created</th>
+                <th>Severity</th>
+                <th>Type</th>
+                <th>Source IP</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            {% for alert in alerts %}
+            <tr>
+                <td>{{ alert["created_at"].replace("T", " ") }}</td>
+
+                <td>
+                        <span
+                                class="severity {{ alert['severity']|lower }}"
+                        >
+                            {{ alert["severity"] }}
+                        </span>
+                </td>
+
+                <td>{{ alert["alert_type"] }}</td>
+                <td><code>{{ alert["source_ip"] }}</code></td>
+                <td>{{ alert["description"] }}</td>
+                <td>{{ alert["status"] }}</td>
+
+                <td>
+                    {% if alert["status"] == "OPEN" %}
+                    <form
+                            method="post"
+                            action="{{ url_for(
+                                'resolve_alert_route',
+                                alert_id=alert['id']
+                            ) }}"
+                    >
+                        <input
+                                type="hidden"
+                                name="csrf_token"
+                                value="{{ csrf_token() }}"
+                        >
+
+                        <button
+                                class="table-action"
+                                type="submit"
+                        >
+                            Resolve
+                        </button>
+                    </form>
+                    {% else %}
+                    <span class="resolved-label">Resolved</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7" class="empty-state">
+                    No security alerts have been generated.
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="dashboard-panel">
+    <div class="panel-title">
+        <div>
+            <p class="eyebrow">Event stream</p>
+            <h2>Recent Login Attempts</h2>
+        </div>
+
+        <span>Latest 50</span>
+    </div>
+
+    <div class="table-wrapper">
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>Timestamp</th>
+                <th>Username</th>
+                <th>Source IP</th>
+                <th>Result</th>
+                <th>Reason</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            {% for attempt in attempts %}
+            <tr>
+                <td>{{ attempt["attempted_at"].replace("T", " ") }}</td>
+                <td>{{ attempt["username"] }}</td>
+                <td><code>{{ attempt["source_ip"] }}</code></td>
+
+                <td>
+                        <span
+                                class="attempt-result
+                            {{ attempt['result']|lower }}"
+                        >
+                            {{ attempt["result"] }}
+                        </span>
+                </td>
+
+                <td>{{ attempt["reason"] }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="empty-state">
+                    No login attempts have been recorded.
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

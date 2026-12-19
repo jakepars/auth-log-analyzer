@@ -1,0 +1,498 @@
+:root {
+    color-scheme: dark;
+
+    --background: #09182d;
+    --surface: #111e36;
+    --surface-light: #18294a;
+    --border: #5a28c9;
+
+    --text: #f4ead1;
+    --muted: #9eb7c9;
+
+    --primary: #e82cf2;
+    --primary-dark: #a913dc;
+
+    --violet-dark: #1c0768;
+    --violet: #5d00df;
+    --purple: #842cff;
+    --magenta: #ed2af6;
+    --cyan: #57cfee;
+    --mint: #70d5b5;
+    --ivory: #f4ead1;
+    --coral: #ff6d67;
+    --blue: #57cfee;
+    --danger: #ff6d67;
+}
+
+body {
+    position: relative;
+    isolation: isolate;
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(
+            circle at 88% 12%,
+            rgb(237 42 246 / 20%),
+            transparent 20rem
+        ),
+        radial-gradient(
+            circle at 68% 2%,
+            rgb(87 207 238 / 15%),
+            transparent 18rem
+        ),
+        linear-gradient(
+            145deg,
+            #071225 0%,
+            var(--background) 48%,
+            #150949 100%
+        );
+
+    color: var(--text);
+
+    font-family:
+        "Trebuchet MS",
+        "Segoe UI",
+        sans-serif;
+}
+
+body::before {
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(
+            rgb(87 207 238 / 4%) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgb(87 207 238 / 4%) 1px,
+            transparent 1px
+        );
+
+    background-size: 44px 44px;
+    mask-image: linear-gradient(
+        to bottom,
+        black,
+        transparent 72%
+    );
+}
+
+body::after {
+    position: fixed;
+    z-index: -1;
+    top: 8%;
+    right: -120px;
+    width: 420px;
+    height: 620px;
+    content: "";
+    pointer-events: none;
+    opacity: 0.32;
+
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0 21px,
+            var(--cyan) 21px 27px,
+            transparent 27px 42px,
+            var(--magenta) 42px 48px,
+            transparent 48px 65px
+        );
+
+    mask-image: radial-gradient(
+        ellipse at center,
+        black,
+        transparent 68%
+    );
+}
+
+h1,
+h2,
+h3 {
+    color: var(--ivory);
+
+    font-family:
+        Impact,
+        Haettenschweiler,
+        "Arial Narrow Bold",
+        sans-serif;
+
+    font-weight: 900;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+}
+
+.eyebrow {
+    color: var(--mint);
+
+    font-family:
+        Consolas,
+        "Courier New",
+        monospace;
+
+    letter-spacing: 0.19em;
+}
+
+.site-header {
+    border-bottom-color: rgb(87 207 238 / 22%);
+    background: rgb(7 18 37 / 90%);
+    backdrop-filter: blur(14px);
+}
+
+.brand-icon {
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        var(--violet),
+        var(--magenta) 55%,
+        var(--cyan)
+    );
+
+    color: var(--ivory);
+    box-shadow:
+        4px 0 0 rgb(87 207 238 / 35%),
+        -4px 0 0 rgb(237 42 246 / 28%);
+}
+
+.brand-icon::after {
+    position: absolute;
+    top: 19px;
+    right: 0;
+    left: 0;
+    height: 3px;
+    content: "";
+    background: var(--background);
+    transform: translateX(7px);
+}
+
+.brand strong {
+    color: var(--ivory);
+    font-family: Consolas, "Courier New", monospace;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+}
+
+.navigation {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.84rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.navigation a:hover {
+    color: var(--cyan);
+    text-shadow:
+        2px 0 var(--magenta),
+        -2px 0 var(--violet);
+}
+
+.display-title {
+    max-width: 900px;
+    margin-bottom: 28px;
+    font-size: clamp(3.3rem, 8vw, 7.2rem);
+    line-height: 0.92;
+    letter-spacing: 0.025em;
+}
+
+.display-title span {
+    position: relative;
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+}
+
+.display-title span:first-child {
+    color: var(--ivory);
+    text-shadow:
+        4px 0 var(--violet),
+        -3px 0 var(--cyan);
+}
+
+.display-title span:last-child {
+    margin-left: clamp(0px, 7vw, 100px);
+    color: var(--ivory);
+    text-shadow:
+        5px 0 var(--magenta),
+        -4px 0 var(--violet);
+}
+
+.display-title span::before,
+.display-title span::after {
+    position: absolute;
+    content: "";
+    pointer-events: none;
+}
+
+.display-title span::before {
+    top: 36%;
+    left: -2%;
+    width: 32%;
+    height: 6px;
+    background: var(--background);
+    box-shadow:
+        35px 12px 0 var(--background),
+        105px -15px 0 var(--background);
+}
+
+.display-title span::after {
+    right: -32px;
+    bottom: 17%;
+    width: 58px;
+    height: 8px;
+    background: var(--cyan);
+    box-shadow:
+        -18px -14px 0 var(--magenta),
+        20px 15px 0 var(--purple);
+}
+
+.hero-description {
+    max-width: 760px;
+}
+
+.button {
+    font-family: Consolas, "Courier New", monospace;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.button.primary {
+    border-color: rgb(255 255 255 / 12%);
+    background: linear-gradient(
+        100deg,
+        var(--violet),
+        var(--magenta)
+    );
+    color: white;
+    box-shadow:
+        5px 5px 0 rgb(87 207 238 / 28%);
+}
+
+.button.primary:hover {
+    background: linear-gradient(
+        100deg,
+        var(--magenta),
+        var(--purple)
+    );
+}
+
+.button.secondary {
+    border-color: var(--purple);
+    background: rgb(28 7 104 / 32%);
+}
+
+.button.secondary:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+.signal-strip {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 30px;
+    margin: 30px 0 5px;
+}
+
+.signal-strip span {
+    display: block;
+    width: 42px;
+    height: 7px;
+    border-radius: 999px;
+}
+
+.signal-strip span:nth-child(4n + 1) {
+    background: var(--magenta);
+}
+
+.signal-strip span:nth-child(4n + 2) {
+    width: 19px;
+    background: var(--cyan);
+}
+
+.signal-strip span:nth-child(4n + 3) {
+    width: 31px;
+    background: var(--mint);
+}
+
+.signal-strip span:nth-child(4n + 4) {
+    width: 13px;
+    background: var(--coral);
+}
+
+.status-panel,
+.mode-card,
+.placeholder-panel,
+.login-panel,
+.training-panel {
+    border-color: rgb(132 44 255 / 55%);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgb(25 21 62 / 96%),
+            rgb(10 25 49 / 97%)
+        );
+
+    box-shadow:
+        12px 14px 0 rgb(93 0 223 / 12%),
+        0 30px 70px rgb(0 0 0 / 28%);
+}
+
+.status-panel {
+    position: relative;
+    overflow: hidden;
+}
+
+.status-panel::before {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 46%;
+    height: 6px;
+    content: "";
+
+    background: linear-gradient(
+        90deg,
+        var(--violet) 0 25%,
+        var(--purple) 25% 50%,
+        var(--magenta) 50% 75%,
+        var(--cyan) 75% 100%
+    );
+}
+
+.status-badge {
+    color: var(--mint);
+}
+
+.status-badge::before {
+    background: var(--mint);
+    box-shadow: 0 0 12px var(--mint);
+}
+
+.status-list div,
+.account-row {
+    border-color: rgb(87 207 238 / 14%);
+}
+
+.mode-number {
+    color: var(--cyan);
+    text-shadow: 2px 0 var(--magenta);
+}
+
+.mode-card {
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform 160ms ease,
+        border-color 160ms ease;
+}
+
+.mode-card:hover {
+    border-color: var(--cyan);
+    transform: translateY(-4px);
+}
+
+.mode-card::after {
+    position: absolute;
+    right: -24px;
+    bottom: 22px;
+    width: 115px;
+    height: 7px;
+    content: "";
+    opacity: 0.65;
+
+    background: var(--magenta);
+
+    box-shadow:
+        -25px -18px 0 var(--cyan),
+        20px -36px 0 var(--purple),
+        -2px 18px 0 var(--mint);
+}
+
+.text-link {
+    position: relative;
+    z-index: 1;
+    color: var(--cyan);
+    font-family: Consolas, "Courier New", monospace;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.login-form input,
+.login-form select {
+    border-color: rgb(132 44 255 / 60%);
+    background: rgb(8 18 40 / 86%);
+}
+
+.login-form input:focus,
+.login-form select:focus {
+    border-color: var(--cyan);
+    box-shadow:
+        3px 0 0 rgb(237 42 246 / 30%),
+        -3px 0 0 rgb(87 207 238 / 24%);
+}
+
+.training-badge {
+    border-color: var(--magenta);
+    color: var(--cyan);
+}
+
+.account-row code {
+    color: var(--magenta);
+}
+
+.scenario-list article {
+    border-left-color: var(--cyan);
+    background: rgb(93 0 223 / 9%);
+}
+
+.result-message.success {
+    border-color: var(--mint);
+    background: rgb(112 213 181 / 10%);
+}
+
+.result-message.error {
+    border-color: var(--coral);
+    background: rgb(255 109 103 / 10%);
+}
+
+.development-notice {
+    border-left-color: var(--magenta);
+    background: rgb(237 42 246 / 7%);
+}
+
+.site-footer {
+    border-top-color: rgb(87 207 238 / 20%);
+    font-family: Consolas, "Courier New", monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+@media (max-width: 800px) {
+    .display-title {
+        font-size: clamp(2.8rem, 15vw, 5rem);
+    }
+
+    .display-title span:last-child {
+        margin-left: 0;
+    }
+
+    .display-title span::after {
+        right: 0;
+    }
+
+    body::after {
+        opacity: 0.15;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mode-card {
+        transition: none;
+    }
+}
